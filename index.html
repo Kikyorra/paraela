@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Você ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background: linear-gradient(135deg,#ffd6e7,#ffe8f0,#fff0f5);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.container{
+    width:90%;
+    max-width:700px;
+    background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(10px);
+    border-radius:25px;
+    padding:40px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    position:relative;
+    z-index:2;
+}
+
+h1{
+    color:#ff4d88;
+    margin-bottom:20px;
+    font-size:2.5rem;
+}
+
+p{
+    color:#555;
+    font-size:1.1rem;
+    line-height:1.8;
+    margin-bottom:15px;
+}
+
+button{
+    margin-top:20px;
+    padding:15px 30px;
+    border:none;
+    border-radius:30px;
+    background:#ff4d88;
+    color:white;
+    font-size:1rem;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    background:#ff2f73;
+}
+
+.mensagem{
+    margin-top:25px;
+    color:#ff4d88;
+    font-size:1.2rem;
+    font-weight:bold;
+    display:none;
+}
+
+.coracao{
+    position:absolute;
+    font-size:24px;
+    animation:subir linear infinite;
+    opacity:0.7;
+}
+
+@keyframes subir{
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    10%{
+        opacity:0.8;
+    }
+    to{
+        transform:translateY(-120px);
+        opacity:0;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Para Maria 💖</h1>
+
+    <p>
+        Oi! Eu fiz este pequeno site só para te lembrar o quanto você é especial.
+    </p>
+
+    <p>
+        Seu sorriso, seu jeito e as nossas conversas conseguem deixar qualquer dia melhor.
+        Talvez eu não diga isso tantas vezes quanto deveria, mas gosto muito de você.
+    </p>
+
+    <p>
+        Espero que esta surpresa consiga arrancar pelo menos um sorrisinho seu 😊
+    </p>
+
+    <button onclick="mostrarMensagem()">
+        Clique aqui ❤️
+    </button>
+
+    <div class="mensagem" id="mensagem">
+        Você é uma das pessoas mais incríveis que já conheci. 💕
+    </div>
+</div>
+
+<script>
+function mostrarMensagem(){
+    document.getElementById("mensagem").style.display = "block";
+}
+
+const emojis = ["💖","💕","❤️","🌸","✨"];
+
+function criarCoracao(){
+    const coracao = document.createElement("div");
+    coracao.classList.add("coracao");
+
+    coracao.innerHTML =
+        emojis[Math.floor(Math.random() * emojis.length)];
+
+    coracao.style.left = Math.random() * 100 + "vw";
+    coracao.style.animationDuration =
+        (Math.random() * 4 + 4) + "s";
+
+    document.body.appendChild(coracao);
+
+    setTimeout(() => {
+        coracao.remove();
+    }, 8000);
+}
+
+setInterval(criarCoracao, 400);
+</script>
+
+</body>
+</html>
